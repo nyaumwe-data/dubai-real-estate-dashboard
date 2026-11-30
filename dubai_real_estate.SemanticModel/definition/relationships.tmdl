@@ -1,0 +1,5 @@
+relationship a8b691aa-2523-441b-80c8-337a32811808
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Transactions.instance_date
+	toColumn: LocalDateTable_515a5637-b3cd-4937-9582-769054d0c3e4.Date
+

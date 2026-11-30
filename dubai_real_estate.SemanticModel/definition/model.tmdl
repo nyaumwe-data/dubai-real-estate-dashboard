@@ -1,0 +1,21 @@
+model Model
+	culture: en-ZA
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-ZA
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Transactions"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Transactions
+ref table DateTableTemplate_365f6afa-f041-448b-89e0-05ba708da5b7
+ref table LocalDateTable_515a5637-b3cd-4937-9582-769054d0c3e4
+
+ref cultureInfo en-ZA
+

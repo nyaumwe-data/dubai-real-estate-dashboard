@@ -1,0 +1,15 @@
+# Data files: too big for GitHub; download from Kaggle instead
+*.csv
+*.zip
+data/
+
+# Power BI local cache and personal settings (made on your laptop only)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Old-style Power BI files (we share the .pbip project instead)
+*.pbix
+
+# Windows system files
+Thumbs.db
+Desktop.ini

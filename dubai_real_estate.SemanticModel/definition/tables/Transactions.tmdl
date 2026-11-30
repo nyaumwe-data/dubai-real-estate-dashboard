@@ -1,0 +1,190 @@
+table Transactions
+	lineageTag: e906b217-4c07-4bfe-b8e4-48f8da21a8b4
+
+	measure 'Sales Count' = COUNTROWS(Transactions)
+		formatString: 0
+		lineageTag: 526e56b9-3c81-45be-988b-11531d19776a
+
+	measure 'Total Value (AED)' = SUM(Transactions[actual_worth])
+		formatString: 0
+		lineageTag: cb9dcfb9-e4e3-4322-b432-649b56a65bc3
+
+	measure 'Median Price (AED)' = MEDIAN(Transactions[actual_worth])
+		formatString: #,0
+		lineageTag: 51561dea-3370-44d6-8921-bf1837026536
+
+	measure 'Median Price per m2' = MEDIAN(Transactions[meter_sale_price])
+		formatString: #,0
+		lineageTag: 06d4ba20-5a9c-4cea-8908-9b30680b04d6
+
+	measure 'Price Growth 2020-2022' =
+			
+			VAR p2020 = CALCULATE([Median Price per m2], YEAR(Transactions[instance_date]) = 2020)
+			VAR p2022 = CALCULATE([Median Price per m2], YEAR(Transactions[instance_date]) = 2022)
+			RETURN DIVIDE(p2022 - p2020, p2020)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: ebad9e27-56d4-4435-9999-022993b95ccd
+
+	measure 'Median Price Label' =
+			
+			"AED " & FORMAT([Median Price (AED)] / 1000000, "0.00", "en-US") & "M"
+		lineageTag: 90ba539b-636f-43bc-852f-c58ea5725aa5
+
+	column transaction_id
+		dataType: string
+		lineageTag: b7d26044-bb48-4f71-8d6a-032c583a773f
+		summarizeBy: none
+		sourceColumn: transaction_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column trans_group_en
+		dataType: string
+		lineageTag: 33786923-882e-4960-be91-3c1216108ab9
+		summarizeBy: none
+		sourceColumn: trans_group_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column procedure_name_en
+		dataType: string
+		lineageTag: 83cad6fe-9a81-439a-9774-c386769062b0
+		summarizeBy: none
+		sourceColumn: procedure_name_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column instance_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5252738f-6e28-4058-8c9d-0f9658873584
+		summarizeBy: none
+		sourceColumn: instance_date
+
+		variation Variation
+			isDefault
+			relationship: a8b691aa-2523-441b-80c8-337a32811808
+			defaultHierarchy: LocalDateTable_515a5637-b3cd-4937-9582-769054d0c3e4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column property_type_en
+		dataType: string
+		lineageTag: 03149c80-90dc-4ab4-af68-c4a8a9aa95d5
+		summarizeBy: none
+		sourceColumn: property_type_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column property_usage_en
+		dataType: string
+		lineageTag: ed7ba885-a8d9-4af7-b077-19bc3978a8f9
+		summarizeBy: none
+		sourceColumn: property_usage_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column reg_type_en
+		dataType: string
+		lineageTag: 0f7a94fe-0b1c-4775-ab9b-5c9b7bd0b062
+		summarizeBy: none
+		sourceColumn: reg_type_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_name_en
+		dataType: string
+		lineageTag: 5e8c98e3-5685-408b-9c9e-8d90837128b5
+		summarizeBy: none
+		sourceColumn: area_name_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_name_en
+		dataType: string
+		lineageTag: 3b0056fd-dd2d-4fe8-80f1-db8a4c432f7a
+		summarizeBy: none
+		sourceColumn: project_name_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column rooms_en
+		dataType: string
+		lineageTag: 547cbdab-bb4d-449a-ba81-40f33d4e36b2
+		summarizeBy: none
+		sourceColumn: rooms_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_parking
+		dataType: int64
+		formatString: 0
+		lineageTag: 33423957-194a-4507-876e-45eb708f82b0
+		summarizeBy: sum
+		sourceColumn: has_parking
+
+		annotation SummarizationSetBy = Automatic
+
+	column procedure_area
+		dataType: double
+		lineageTag: f5721caa-b8dc-456e-8b88-dc947101296e
+		summarizeBy: sum
+		sourceColumn: procedure_area
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column actual_worth
+		dataType: int64
+		formatString: 0
+		lineageTag: 88388fc1-8f18-461e-8db4-2e5105aa6bd5
+		summarizeBy: sum
+		sourceColumn: actual_worth
+
+		annotation SummarizationSetBy = Automatic
+
+	column meter_sale_price
+		dataType: double
+		lineageTag: c33ad67e-9e82-4e93-bf14-836e5f0026f3
+		summarizeBy: sum
+		sourceColumn: meter_sale_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nearest_metro_en
+		dataType: string
+		lineageTag: 7918af07-f31e-4c40-804c-65209201ae7d
+		summarizeBy: none
+		sourceColumn: nearest_metro_en
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Transactions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\nigel\Downloads\archive\Transactions.csv"),[Delimiter=",", Columns=46, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"transaction_id", type text}, {"procedure_id", Int64.Type}, {"trans_group_id", Int64.Type}, {"trans_group_ar", type text}, {"trans_group_en", type text}, {"procedure_name_ar", type text}, {"procedure_name_en", type text}, {"instance_date", type text}, {"property_type_id", Int64.Type}, {"property_type_ar", type text}, {"property_type_en", type text}, {"property_sub_type_id", type text}, {"property_sub_type_ar", type text}, {"property_sub_type_en", type text}, {"property_usage_ar", type text}, {"property_usage_en", type text}, {"reg_type_id", Int64.Type}, {"reg_type_ar", type text}, {"reg_type_en", type text}, {"area_id", Int64.Type}, {"area_name_ar", type text}, {"area_name_en", type text}, {"building_name_ar", type text}, {"building_name_en", type text}, {"project_number", Int64.Type}, {"project_name_ar", type text}, {"project_name_en", type text}, {"master_project_en", type text}, {"master_project_ar", type text}, {"nearest_landmark_ar", type text}, {"nearest_landmark_en", type text}, {"nearest_metro_ar", type text}, {"nearest_metro_en", type text}, {"nearest_mall_ar", type text}, {"nearest_mall_en", type text}, {"rooms_ar", type text}, {"rooms_en", type text}, {"has_parking", Int64.Type}, {"procedure_area", type text}, {"actual_worth", Int64.Type}, {"meter_sale_price", type text}, {"rent_value", Int64.Type}, {"meter_rent_price", Int64.Type}, {"no_of_parties_role_1", Int64.Type}, {"no_of_parties_role_2", Int64.Type}, {"no_of_parties_role_3", Int64.Type}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type",{"transaction_id", "trans_group_en", "procedure_name_en", "instance_date", "property_type_en", "property_usage_en", "reg_type_en", "area_name_en", "project_name_en", "nearest_metro_en", "rooms_en", "has_parking", "procedure_area", "actual_worth", "meter_sale_price"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Other Columns", each ([trans_group_en] = "Sales")),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Filtered Rows", {{"instance_date", type date}}, "en-GB"),
+				    #"Filtered Rows1" = Table.SelectRows(#"Changed Type with Locale", each [instance_date] > #date(2017, 12, 31)),
+				    #"Filtered Rows2" = Table.SelectRows(#"Filtered Rows1", each [procedure_area] <> null and [procedure_area] <> ""),
+				    #"Filtered Rows3" = Table.SelectRows(#"Filtered Rows2", each [actual_worth] <> null and [actual_worth] <> ""),
+				    #"Changed Type with Locale1" = Table.TransformColumnTypes(#"Filtered Rows3", {{"meter_sale_price", type number}}, "en-US"),
+				    #"Changed Type with Locale2" = Table.TransformColumnTypes(#"Changed Type with Locale1", {{"procedure_area", type number}}, "en-US")
+				in
+				    #"Changed Type with Locale2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
